@@ -8,6 +8,7 @@ import { Ionicons } from '@expo/vector-icons';
 export default function SignIn() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
@@ -63,8 +64,11 @@ export default function SignIn() {
               placeholderTextColor="#9ca3af"
               value={password}
               onChangeText={setPassword}
-              secureTextEntry
+              secureTextEntry={!showPassword}
             />
+            <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
+              <Ionicons name={showPassword ? "eye-outline" : "eye-off-outline"} size={20} color="#9ca3af" />
+            </TouchableOpacity>
           </View>
         </View>
         
@@ -82,7 +86,7 @@ export default function SignIn() {
         </TouchableOpacity>
         
         <View className="flex-row justify-center mt-2">
-          <Text className="text-gray-600 text-lg">Don't have an account? </Text>
+          <Text className="text-gray-600 text-lg">Don&apos;t have an account? </Text>
           <Link href="/(auth)/signup" asChild>
             <TouchableOpacity>
               <Text className="text-[#821eff] font-bold text-lg">Sign Up</Text>

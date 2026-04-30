@@ -7,7 +7,7 @@ export default function TabsLayout() {
       screenOptions={{ 
         headerShown: false,
         tabBarActiveTintColor: '#821eff',
-        tabBarStyle: { paddingBottom: 5, height: 60,marginBottom:10 }
+        tabBarStyle: { paddingBottom: 5, height: 70}
       }}
     >
       <Tabs.Screen 
